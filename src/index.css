@@ -35,11 +35,12 @@
   padding: 0;
 }
 
-body {
+html, body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  max-width: 100%;
   background-image: 
     radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.07) 0%, transparent 40%),
     radial-gradient(circle at 90% 80%, rgba(251, 191, 36, 0.05) 0%, transparent 45%);
@@ -1230,7 +1231,6 @@ h1, h2, h3, h4 {
   margin: 24px auto;
 }
 
-/* Mobile Responsiveness media queries */
 @media (max-width: 768px) {
   .navbar-inner {
     flex-direction: row;
@@ -1274,9 +1274,11 @@ h1, h2, h3, h4 {
     align-items: center;
     padding: 16px 8px;
     gap: 8px;
+    box-sizing: border-box;
   }
   .hero-team {
-    width: 35% !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
     flex-direction: column !important;
     align-items: center;
     gap: 8px;
@@ -1292,8 +1294,9 @@ h1, h2, h3, h4 {
     height: 30px !important;
   }
   .hero-score-area {
-    width: 30% !important;
+    flex: 0 0 90px !important;
     order: 0 !important;
+    text-align: center;
   }
   .hero-score {
     font-size: 1.8rem !important;
@@ -1356,9 +1359,9 @@ h1, h2, h3, h4 {
     padding: 0 !important;
   }
   .modal-content {
-    width: 100vw !important;
-    height: 100vh !important;
-    max-height: 100vh !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
     border-radius: 0 !important;
     border: none !important;
   }
@@ -1373,9 +1376,11 @@ h1, h2, h3, h4 {
     gap: 8px;
     width: 100%;
     justify-content: space-around;
+    box-sizing: border-box;
   }
   .detail-team {
-    width: 35% !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
     flex-direction: column !important;
     align-items: center;
     gap: 6px;
@@ -1387,9 +1392,10 @@ h1, h2, h3, h4 {
     word-break: break-word;
   }
   .detail-score-box {
+    flex: 0 0 90px !important;
     order: 0 !important;
     margin-bottom: 0;
-    width: 30%;
+    text-align: center;
   }
   .detail-score-numbers {
     font-size: 2.0rem !important;
@@ -1397,6 +1403,24 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 480px) {
+  .navbar-inner {
+    padding: 8px 6px;
+  }
+  .brand-text {
+    font-size: 0.95rem;
+  }
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .nav-link-btn {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+  .pulse-badge {
+    padding: 1px 4px !important;
+    font-size: 0.55rem !important;
+  }
   .pitch-container {
     max-width: 100%;
     border-radius: 8px;

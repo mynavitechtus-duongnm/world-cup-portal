@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/world-cup-portal/sw.js', { scope: '/world-cup-portal/' })})}

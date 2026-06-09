@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { Match, Team } from "../api";
+import { formatToUserLocalTime } from "../api";
 import { Search, Calendar } from "lucide-react";
 
 interface MatchListProps {
@@ -138,7 +139,7 @@ export const MatchList: React.FC<MatchListProps> = ({
 
               <div className="match-card-meta">
                 <span>Vòng đấu: {match.group} | Trận số: #{match.id}</span>
-                <span>Thời gian: {match.local_date}</span>
+                <span>Thời gian: {formatToUserLocalTime(match.local_date, match.stadium_id)}</span>
               </div>
             </div>
           ))}

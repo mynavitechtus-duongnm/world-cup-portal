@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { Match, Team } from "../api";
+import { formatToUserLocalTime } from "../api";
 import { generateLineups } from "../squadData";
 import type { Player as PitchPlayer } from "../squadData";
 import { X, Play, Square, Sparkles, Users } from "lucide-react";
@@ -131,7 +132,7 @@ export const MatchDetail: React.FC<MatchDetailProps> = ({
 
           <div className="detail-match-info">
             <span>Sân vận động: {stadiumName}</span>
-            <span>Vòng đấu: {match.group} | Thời gian: {match.local_date}</span>
+            <span>Vòng đấu: {match.group} | Thời gian: {formatToUserLocalTime(match.local_date, match.stadium_id)}</span>
           </div>
         </div>
 

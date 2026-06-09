@@ -110,3 +110,43 @@ export async function fetchNews(): Promise<NewsItem[]> {
   const data = await res.json();
   return data.items || [];
 }
+
+const STADIUM_TIMEZONES: Record<string, string> = {
+  "1": "-06:00", // Estadio Azteca, Mexico City
+  "2": "-06:00", // Estadio Akron, Guadalajara
+  "3": "-06:00", // Estadio BBVA, Monterrey
+  "4": "-05:00", // AT&T Stadium, Dallas
+  "5": "-05:00", // NRG Stadium, Houston
+  "6": "-05:00", // GEHA Field at Arrowhead, Kansas City
+  "7": "-04:00", // Mercedes-Benz Stadium, Atlanta
+  "8": "-04:00", // Hard Rock Stadium, Miami
+  "9": "-04:00", // Gillette Stadium, Boston
+  "10": "-04:00", // Lincoln Financial Field, Philadelphia
+  "11": "-04:00", // MetLife Stadium, NY/NJ
+  "12": "-04:00", // BMO Field, Toronto
+  "13": "-07:00", // BC Place, Vancouver
+  "14": "-07:00", // Lumen Field, Seattle
+  "15": "-07:00", // Levi's Stadium, San Francisco
+  "16": "-07:00"  // SoFi Stadium, Los Angeles
+};
+
+export function formatToUserLocalTime(localDateStr: string, stadiumId: string): string {
+  const parts = localDateStr.match(/^(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})$/);
+  if (!parts) return localDateStr;
+
+  const [, month, day, year, hour, minute] = parts;
+  const timezoneOffset = STADIUM_TIMEZONES[stadiumId] || "-05:00"; 
+
+  const isoStr = `${year}-${month}-${day}T${hour}:${minute}:00${timezoneOffset}`;
+  const date = new Date(isoStr);
+  
+  if (isNaN(date.getTime())) return localDateStr;
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const d = pad(date.getDate());
+  const m = pad(date.getMonth() + 1);
+  const y = date.getFullYear();
+  const hh = pad(date.getHours());
+  const mm = pad(date.getMinutes());
+  return `${hh}:${mm} ${d}/${m}/${y}`;
+}

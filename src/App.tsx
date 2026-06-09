@@ -77,7 +77,8 @@ function App() {
 
         setMatches(fetchedMatches);
         setTeams(fetchedTeams);
-        setGroups(fetchedGroups);
+        const sortedGroups = fetchedGroups.sort((a, b) => a.name.localeCompare(b.name));
+        setGroups(sortedGroups);
         setStadiums(fetchedStadiums);
         setNews(fetchedNews);
 
@@ -532,6 +533,8 @@ function App() {
             onSelectNews={setSelectedNews}
             onStartSimulation={handleStartSimulation}
             teamMap={teamMap}
+            stadiumMap={stadiumMap}
+            onViewAllMatches={() => setCurrentTab("matches")}
           />
         )}
 

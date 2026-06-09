@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import type { Match, Team, Group, NewsItem } from "../api";
+import type { Match, Team, Group, NewsItem, Stadium } from "../api";
+import { formatToUserLocalTime } from "../api";
 import { Play, Calendar, Trophy, ArrowRight, Newspaper } from "lucide-react";
 
 interface DashboardProps {
@@ -11,6 +12,8 @@ interface DashboardProps {
   onSelectNews: (news: NewsItem) => void;
   onStartSimulation: (matchId: string) => void;
   teamMap: Record<string, Team>;
+  stadiumMap: Record<string, Stadium>;
+  onViewAllMatches?: () => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({
@@ -20,7 +23,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onSelectMatch,
   onSelectNews,
   onStartSimulation,
-  teamMap
+  teamMap,
+  stadiumMap,
+  onViewAllMatches
 }) => {
   const [selectedGroupIndex, setSelectedGroupIndex] = useState(0);
 
@@ -102,7 +107,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <div className="hero-events-ticker">
                 <div className="event-ticker-item">
                   <Calendar size={14} color="var(--primary)" />
-                  <span>Sân vận động ID: {liveMatch.stadium_id} | Thời gian: {liveMatch.local_date}</span>
+                  <span>Sân vận động: {stadiumMap[liveMatch.stadium_id]?.name_en || liveMatch.stadium_id} | Thời gian: {formatToUserLocalTime(liveMatch.local_date, liveMatch.stadium_id)}</span>
                 </div>
               </div>
             </div>
@@ -141,7 +146,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <h3>Trận đấu sắp diễn ra</h3>
             <button
               style={{ background: "transparent", border: "none", color: "var(--primary)", fontWeight: "bold", cursor: "pointer", display: "flex", alignItems: "center", gap: "4px" }}
-              onClick={() => onSelectMatch(matches[0])}
+              onClick={onViewAllMatches}
             >
               Xem tất cả <ArrowRight size={14} />
             </button>
@@ -193,7 +198,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
                 <div className="match-card-meta">
                   <span>Matchday {match.matchday} | Bảng {match.group}</span>
-                  <span>{match.local_date}</span>
+                  <span>{formatToUserLocalTime(match.local_date, match.stadium_id)}</span>
                 </div>
               </div>
             ))}
